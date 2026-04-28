@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Unit Converter</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1>🌍 Universal Unit Converter</h1>
+                    <p class="subtitle">Convert anything, anywhere, anytime</p>
+                </div>
+                <div class="theme-switcher">
+                    <button class="theme-btn" id="themeBtn" title="Switch Theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="metric">Metric Conversions</button>
+            <button class="tab-btn" data-tab="currency">Currency Converter</button>
+            <button class="tab-btn" data-tab="charts">Currency Charts</button>
+            <button class="tab-btn" data-tab="history">History</button>
+        </div>
+
+        <!-- Metric Conversions Tab -->
+        <div class="tab-content active" id="metric">
+            <div class="converter-section">
+                <div class="converter-type-selector">
+                    <select id="conversionType" class="select-input">
+                        <option value="length">Length</option>
+                        <option value="weight">Weight</option>
+                        <option value="temperature">Temperature</option>
+                        <option value="volume">Volume</option>
+                        <option value="area">Area</option>
+                        <option value="time">Time</option>
+                        <option value="speed">Speed</option>
+                    </select>
+                </div>
+
+                <div class="converter-box">
+                    <div class="input-group">
+                        <input type="number" id="fromValue" class="value-input" placeholder="Enter value" step="any">
+                        <select id="fromUnit" class="unit-select"></select>
+                    </div>
+                    <div class="swap-btn-container">
+                        <button class="swap-btn" id="swapBtn">⇅</button>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="toValue" class="value-input" placeholder="Result" readonly>
+                        <select id="toUnit" class="unit-select"></select>
+                    </div>
+                </div>
+
+                <div class="quick-conversions">
+                    <h3>Quick Conversions</h3>
+                    <div class="quick-buttons" id="quickButtons"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Currency Converter Tab -->
+        <div class="tab-content" id="currency">
+            <div class="converter-section">
+                <div class="currency-info">
+                    <p class="api-status" id="apiStatus">Loading exchange rates...</p>
+                    <p class="last-updated" id="lastUpdated"></p>
+                </div>
+
+                <div class="converter-box">
+                    <div class="input-group">
+                        <input type="number" id="fromCurrencyValue" class="value-input" placeholder="Enter amount" step="any">
+                        <select id="fromCurrency" class="unit-select"></select>
+                    </div>
+                    <div class="swap-btn-container">
+                        <button class="swap-btn" id="swapCurrencyBtn">⇅</button>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="toCurrencyValue" class="value-input" placeholder="Result" readonly>
+                        <select id="toCurrency" class="unit-select"></select>
+                    </div>
+                </div>
+
+                <div class="currency-rates">
+                    <h3>Popular Exchange Rates</h3>
+                    <div class="rates-grid" id="ratesGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Currency Charts Tab -->
+        <div class="tab-content" id="charts">
+            <div class="charts-section">
+                <div class="chart-controls">
+                    <select id="chartBaseCurrency" class="select-input">
+                        <option value="USD">USD - US Dollar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - British Pound</option>
+                        <option value="JPY">JPY - Japanese Yen</option>
+                        <option value="INR">INR - Indian Rupee</option>
+                    </select>
+                    <select id="chartTargetCurrency" class="select-input">
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - British Pound</option>
+                        <option value="JPY">JPY - Japanese Yen</option>
+                        <option value="INR">INR - Indian Rupee</option>
+                        <option value="USD">USD - US Dollar</option>
+                    </select>
+                    <button class="btn-primary" id="loadChartBtn">Load Chart</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="currencyChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Tab -->
+        <div class="tab-content" id="history">
+            <div class="history-section">
+                <div class="history-header">
+                    <h3>Conversion History</h3>
+                    <button class="btn-secondary" id="clearHistoryBtn">Clear History</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="empty-state">No conversions yet. Start converting to see your history!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
